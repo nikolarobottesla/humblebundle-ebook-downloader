@@ -34,8 +34,9 @@ const argDefaults = {
   parallel: 1,
   format: SUPPORTED_FORMATS,
   platform: Object.values(Platform),
+  bundleInclude: "",
 };
-const argStrings = ["downloadFolder", "authToken"];
+const argStrings = ["downloadFolder", "authToken", "bundleInclude"];
 const argAlias = {
   downloadFolder: "d",
   parallel: "l",
@@ -43,6 +44,7 @@ const argAlias = {
   format: "f",
   platform: "p",
   bundleFolders: "b",
+  bundleInclude: "i",
 };
 const argCollect = ["format", "platform"];
 export const argDescriptions = {
@@ -57,9 +59,11 @@ export const argDescriptions = {
     'Format(s) to download. Can be specified multiple times. Will prioritise in the order given, i.e. if you say "-f cbz -f pdf" will download cbz format or pdf if cbz does not exist, unless --no-dedup is specified.',
   platform:
     'Platform(s) to download. Can be specified multiple times. Will prioritise in the order given, i.e. if you say "-p linux -p win" will download linux format or win if linux does not exist, unless --no-dedup is specified.',
+  bundleInclude:
+    'Only include bundles whose name includes this string (case insensitive).',
 };
 export const argRequired = ["downloadFolder"];
-export const argNoSave = ["downloadFolder", "authToken"];
+export const argNoSave = ["downloadFolder"];
 
 export const parseOptions: ParseOptions = {
   boolean: argBooleans,
@@ -72,9 +76,9 @@ export const parseOptions: ParseOptions = {
 
 export const INVALID_COMMAND_ERROR = "No or invalid command!";
 export const MISSING_DOWNLOAD_FOLDER_ERROR =
-  "Please specify download folder (--download-folder or -d)";
+  "Please specify download folder (--downloadFolder or -d)";
 export const MISSING_AUTH_TOKEN_ERROR =
-  "Please specify auth token (--auth-token or -t)";
+  "Please specify auth token (--authToken or -t)";
 export const retryOptions: RetryOptions = {
   maxAttempts: 3,
   minTimeout: 10,

@@ -5,7 +5,7 @@ import * as log from "@std/log";
 
 import { MultiBarWrapper } from "./utils/progressWrapper.ts";
 import { checksum } from "./utils/checksums.ts";
-import { COMMANDS, parseOptions } from "./utils/constants.ts";
+import { COMMANDS, parseOptions, version } from "./utils/constants.ts";
 import { downloadItems } from "./utils/download.ts";
 import {
   clean,
@@ -21,6 +21,8 @@ import { getAllBundles, getAllTroves } from "./utils/web.ts";
 import { DownloadInfo, Options, Totals } from "./types/general.ts";
 import { Checksums } from "./types/bundle.ts";
 import { filterTroves } from "./utils/troves.ts";
+
+log.info(`HumbleBundle-Ebook-Downloader Version: ${version}`);
 
 // Parse and check options
 const options: Options = parseArgs(Deno.args, parseOptions);

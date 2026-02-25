@@ -38,6 +38,7 @@ export async function checkOptions(options: Options) {
   );
   const optionsToSave: Options = initializeOptionsToSave();
   processOptions(options, savedOptions, optionsToSave);
+  log.info("options.authToken:", options.authToken);
   await writeJsonFile(options.downloadFolder, optionsFileName, optionsToSave);
 }
 
@@ -49,11 +50,11 @@ function validateInitialOptions(options: Options): void {
     optionError(INVALID_COMMAND_ERROR);
   } else if (!options.downloadFolder) {
     optionError(MISSING_DOWNLOAD_FOLDER_ERROR);
-  } else if (options._[0] !== COMMANDS.checksums && !options.authToken) {
-    optionError(MISSING_AUTH_TOKEN_ERROR);
   } else {
     options.command = options._[0];
   }
+  // make sure download folder is an absolute path
+  options.downloadFolder = resolve(options.downloadFolder);
 }
 
 function initializeOptionsToSave(): Options {
@@ -67,6 +68,7 @@ function initializeOptionsToSave(): Options {
     downloadFolder: "",
     productFolders: false,
     humanFileNames: false,
+    bundleInclude: "",
   };
 }
 
@@ -91,6 +93,10 @@ function processOptions(
     if (!argNoSave.includes(key)) {
       handleOptionDifferences(key, options, savedOptions, optionsToSave);
     }
+  }
+  // Ensure the auth token is present
+  if (!options.authToken) {
+    optionError(MISSING_AUTH_TOKEN_ERROR);
   }
 }
 

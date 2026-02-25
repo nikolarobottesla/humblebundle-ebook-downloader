@@ -18,7 +18,7 @@ deno run --allow-net --allow-read --allow-write --allow-env index.ts --help
 To install globally:
 
 ```shell
-deno install --global --allow-net --allow-read --allow-write --allow-env -n humblebundle-ebook-downloader index.ts
+deno install --global --allow-net --allow-read --allow-write --allow-env --config deno.json -n humblebundle-ebook-downloader index.ts
 ```
 
 ## Usage
@@ -35,6 +35,10 @@ Or using `deno run`:
 $ deno run --allow-net --allow-read --allow-write --allow-env index.ts [command] [options]
 ```
 
+```shell
+deno run --allow-net --allow-read --allow-write --allow-env index.ts ebooks -d . -i "text from bundle name" -t cookie.txt
+```
+
 ### Commands
 
 - `ebooks`: Download ebooks (default)
@@ -46,15 +50,16 @@ $ deno run --allow-net --allow-read --allow-write --allow-env index.ts [command]
 ### Options
 
 ```
--d, --download-folder <dir>    Download folder (Required)
--t, --auth-token <token>       Authentication cookie from your browser (_simpleauth_sess) (Required for new sessions)
+-d, --downloadFolder <dir>    Download folder (Required)
+-t, --authToken <token>       Authentication cookie from your browser (_simpleauth_sess) (Required for new sessions)
 -l, --parallel <num>           Parallel download limit (default: 1)
 -f, --format <format>          Format(s) to download (cbz, epub, mobi, pdf, pdf_hd) (Can be repeated)
 -p, --platform <platform>      Platform(s) to download (ebook, video, audio) (Can be repeated)
--b, --bundle-folders           Arrange downloads in bundle folders (default: true)
---no-dedup                     Disable deduplication
---product-folders              Individual product folders (default: true)
---human-file-names             Use human readable file names (default: false)
+-b, --bundleFolders            Arrange downloads in bundle folders (default: true)
+--dedup                        Disable deduplication
+--productFolders              Individual product folders (default: true)
+--humanFileNames             Use human readable file names (default: false)
+-i, --bundleInclude <string>  Only include bundles whose name includes this string (case insensitive).
 -h, --help                     Output usage information
 ```
 

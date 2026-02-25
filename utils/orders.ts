@@ -170,6 +170,7 @@ export function filterEbooks(
   // priority of format to download cbz → epub → pdf_hd → pdf → mobi
   progress.log(
     `${yellow(bundles.length.toString())} bundles containing ebooks`,
+    `\nfilter applied to bundle names: ${yellow(options.bundleInclude)}`,
   );
 
   const activeDownloads = new Set<DownloadInfo>();
@@ -179,8 +180,13 @@ export function filterEbooks(
   bundles.forEach((bundle) => {
     let date = new Date(bundle.created);
     bundle.subproducts.forEach((subProduct) => {
-      const filteredDownloads = subProduct.downloads.filter((elem) =>
+      let filteredDownloads = subProduct.downloads.filter((elem) =>
         isEql(elem.platform, Platform.Ebook)
+      );
+      filteredDownloads = filteredDownloads.filter((elem) =>
+        bundle.product.human_name.toLocaleLowerCase().includes(
+          options.bundleInclude.toLocaleLowerCase(),
+        )
       );
       options.format.forEach((format) => {
         filteredDownloads.forEach((download) =>
