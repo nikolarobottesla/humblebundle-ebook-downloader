@@ -154,8 +154,20 @@ await writeJsonFile(
 );
 await Promise.all(Object.values(queues).map((queue) => queue.done()));
 progress.stop();
-await clean(filteredBundles, checksums, options, totals);
 
+// if the options.bundleInclude is not empty, run the clean in test mode,
+// and ask if the user wwants to delete the files
+if (options.bundleInclude != "") {
+  await clean(filteredBundles, checksums, options, totals, true);
+  const answer = prompt(
+    "Do you want to proceed with deleting the above files? (y/n)",
+  );
+  if (answer?.toLowerCase() === "y") {
+    await clean(filteredBundles, checksums, options, totals);
+  }
+} else {
+  await clean(filteredBundles, checksums, options, totals);
+}
 // Clean up empty folders
 await deleteEmptyFolders(options.downloadFolder);
 

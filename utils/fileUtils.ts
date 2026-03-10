@@ -85,8 +85,16 @@ export async function clean(
   checksums: Record<string, Checksums>,
   options: Options,
   totals: Totals,
+  test: boolean = false,
 ) {
-  log.info("Removing files...");
+
+  if (test) {
+    log.info(
+      "The following files would be deleted..."
+    );
+  } else {
+    log.info("Removing files...");
+  }
 
   // Create a Set of allowed file paths for O(1) lookup
   const allowedPaths = new Set(
@@ -95,26 +103,33 @@ export async function clean(
 
   for await (const file of walkExistingFiles(options)) {
     if (!allowedPaths.has(file.path.toLocaleLowerCase())) {
-      log.info(`Deleting extra file: ${file.path}`);
-      totals.removedFiles += 1;
-      await Deno.remove(file.path);
+      if (test) {
+        log.info(`Would delete extra file: ${file.path}`);
+        continue;
+      } else {
+        log.info(`Deleting extra file: ${file.path}`);
+        await Deno.remove(file.path);
+        totals.removedFiles += 1;
+      }
     }
   }
 
-  log.info("Removing checksums from cache");
+  if (!test) {
+    log.info("Removing checksums from cache");
 
-  // Create a Set of allowed file names for O(1) lookup
-  const allowedFileNames = new Set(
-    filteredBundles.map((d) => d.fileName.toLocaleLowerCase()),
-  );
+    // Create a Set of allowed file names for O(1) lookup
+    const allowedFileNames = new Set(
+      filteredBundles.map((d) => d.fileName.toLocaleLowerCase()),
+    );
 
-  Object.keys(checksums).forEach((fileName) => {
-    if (!allowedFileNames.has(fileName.toLocaleLowerCase())) {
-      log.info(`Removing checksum from cache: ${fileName}`);
-      totals.removedChecksums += 1;
-      delete checksums[fileName];
-    }
-  });
+    Object.keys(checksums).forEach((fileName) => {
+      if (!allowedFileNames.has(fileName.toLocaleLowerCase())) {
+        log.info(`Removing checksum from cache: ${fileName}`);
+        totals.removedChecksums += 1;
+        delete checksums[fileName];
+      }
+    });
+  }
 }
 
 export async function deleteEmptyFolders(folder: string) {
