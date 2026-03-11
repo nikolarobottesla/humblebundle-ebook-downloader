@@ -67,7 +67,8 @@ deno run --allow-net --allow-read --allow-write --allow-env index.ts ebooks -d .
 
 You need to get your auth token from the authentication cookie in your browser
 after logging in to the humblebundle website (`_simpleauth_sess`). Pass this
-token using the `--auth-token` argument.
+token using the `--auth-token` argument or a path to a file with your token. 
+See cookie.txt for example.
 
 ## Contributors
 

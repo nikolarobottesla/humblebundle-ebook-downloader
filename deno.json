@@ -15,5 +15,5 @@
     "@std/path": "jsr:@std/path@^1.1.4",
     "sanitize-filename": "https://deno.land/x/sanitize_filename/mod.ts"
   },
-  "version": "3.1.0"
+  "version": "3.2.0"
 }

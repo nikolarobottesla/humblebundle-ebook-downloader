@@ -15,8 +15,9 @@ An easy way to download ebooks from your Humble Bundle account. This tool is bui
 ### Entry Point
 - **`index.ts`**: The main entry point. Handles argument parsing, queue initialization, and command dispatching.
 
-### Configuration
+### Deno Configuration
 - **`deno.json`**: Deno configuration file, including imports and version.
+- **`deno.lock`**: Deno configuration file
 
 ### Directories
 - **`utils/`**: Contains utility functions and logic.
@@ -43,7 +44,7 @@ The tool supports the following commands (defined in `utils/constants.ts`):
 `deno run --allow-net --allow-read --allow-write --allow-env index.ts [command] [options]`
 
 Common options:
-- `-d, --download-folder`: Output directory.
-- `-t, --auth-token`: Authentication cookie (`_simpleauth_sess`).
+- `-d, --downloadFolder`: Output directory.
+- `-t, --authToken`: Authentication cookie (`_simpleauth_sess`).
 - `-l, --parallel`: Parallel download limit.
 - `-f, --format`: Ebook formats (cbz, epub, mobi, pdf, pdf_hd).
